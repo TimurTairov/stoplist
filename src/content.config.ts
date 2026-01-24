@@ -1,5 +1,6 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
+import { string } from "astro:schema";
 
 const clubs = defineCollection({
   // Load Markdown and MDX files in the `src/content/blog/` directory.
@@ -8,10 +9,11 @@ const clubs = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      description: z.string(),
+      //description: z.string(),
       // Transform string to Date object
-      pubDate: z.coerce.date(),
-      updatedDate: z.coerce.date().optional(),
+      pubDate: z.string(),
+      address: z.string(),
+      updatedDate: z.string().optional(),
       heroImage: image().optional(),
     }),
 });

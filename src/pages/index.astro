@@ -3,8 +3,7 @@ import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
-import list from '../helpers/spisok.js'
-import stoplist from '../../public/favicon.svg'
+import list from "../helpers/spisok.js";
 ---
 
 <!doctype html>
@@ -15,19 +14,18 @@ import stoplist from '../../public/favicon.svg'
   <body class="bg-neutral-800">
     <Header />
     <main class="min-h-screen bg-slate-50">
-      <h1 class="text-red-500 text-2xl text-center font-bold">Стоплист работодателей фитнес индустрии</h1>
-      <ul class="w-full flex flex-col gap-7 mt-10 justify-center">
-      {list.map(item => 
-        (
-          <li class="w-full flex flex-col gap-1 border border-gray-400 p-2 rounded-sm text-sm">
-            <p class="w-full text-xl text-center font-bold">{item.id}   {item.name}</p>
-            <p><b>Город:</b> {item.sity}</p>
-            <p><b>Адрес:</b> {item.address}</p>
-            <p><b>Основание:</b> {item.prichina}</p>
-          </li>
-        )
-      )}
-      </ul>
+      <h1 class="text-center text-2xl font-bold text-red-500">Внимание!</h1>
+      <p class="mt-10">
+        Данный сайт предназначен уберечь тренеров ГП, ТЗ, единоборств, йогов,
+        танцоров и т.д. от сотрудничества с недобросовестными фитнесс клубами,
+        которые не вовремя или вовсе не платят тренерам/инструктарам/мастерам их
+        законную заработную плату.
+      </p>
+      <div class="flex w-full justify-center">
+        <a href="/clubs" class="mt-10 rounded-xs border px-2 py-2"
+          >Посмотреть список</a
+        >
+      </div>
     </main>
     <Footer />
   </body>

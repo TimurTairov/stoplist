@@ -8,13 +8,14 @@ import Header from "../components/Header.astro";
 
 type Props = CollectionEntry<"clubs">["data"];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, address, updatedDate, heroImage } =
+  Astro.props;
 ---
 
 <html lang="ru">
   <head>
     <BaseHead title={title} description={description} />
-    <style>
+    <!-- <style>
       main {
         width: calc(100% - 2em);
         max-width: 100%;
@@ -52,13 +53,14 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
       .last-updated-on {
         font-style: italic;
       }
-    </style>
+    </style> -->
   </head>
 
-  <body>
-    <!-- <Header /> -->
-    <main>
+  <body class="bg-neutral-800">
+    <Header />
+    <main class="flex min-h-screen flex-col justify-between bg-slate-50">
       <article>
+        <h1 class="w-full text-center text-2xl font-bold">Досье</h1>
         <div class="hero-image">
           {
             heroImage && (
@@ -66,24 +68,26 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
             )
           }
         </div>
-        <div class="prose">
-          <div class="title">
-            <div class="date">
-              <FormattedDate date={pubDate} />
-              {
-                updatedDate && (
-                  <div class="last-updated-on">
-                    Last updated on <FormattedDate date={updatedDate} />
-                  </div>
-                )
-              }
+        <div class="mt-10 w-full">
+          <div class="flex w-full flex-col flex-wrap items-start">
+            <h2 class=""><p class="inline font-bold">Клуб:</p> {title}</h2>
+            <div class="inline">
+              <p class="inline font-bold">Адрес:</p>
+              {address}
             </div>
-            <h1>{title}</h1>
+            <div class="inline">
+              <p class="inline font-bold">Дата обновления:</p>
+              {pubDate}
+            </div>
             <hr />
           </div>
+          <br />
           <slot />
         </div>
       </article>
+      <div class="mt-10 flex w-full justify-center">
+        <a href="/clubs" class="rounded-sm border px-3 py-2">назад</a>
+      </div>
     </main>
     <Footer />
   </body>
